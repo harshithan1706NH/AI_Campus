@@ -11,7 +11,7 @@ function Dashboard() {
         const userId = localStorage.getItem("userId");
 
         const res = await axios.get(
-          `https://ai-campus-backend-ivxw.onrender.com/api/issues/student/${userId}`
+          `http://localhost:5000/api/issues/student/${userId}`
         );
 
         setIssues(res.data);

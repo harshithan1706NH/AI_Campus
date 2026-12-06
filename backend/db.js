@@ -1,20 +1,19 @@
-console.log("db.js loaded");
 
-const mongoose = require("mongoose");
+const { Pool } = require("pg");
 
-const connectDB = async () => {
-  console.log("Attempting MongoDB connection...");
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL,
+  ssl: {
+    rejectUnauthorized: false
+  }
+});
 
-  try {
-    await mongoose.connect(process.env.MONGO_URI
-      
-    );
+pool.on("connect", () => {
+  console.log("PostgreSQL connection established");
+});
 
-    console.log("MongoDB Atlas connected successfully");
-  } catch (error) {
-  console.log("MongoDB connection failed:");
-  console.log(error);
-}
-};
+pool.on("error", (error) => {
+  console.error("Unexpected PostgreSQL pool error:", error);
+});
 
-module.exports = connectDB;
+module.exports = pool;

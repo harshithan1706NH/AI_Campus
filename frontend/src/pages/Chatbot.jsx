@@ -29,7 +29,7 @@ function Chatbot() {
       setLoading(true);
 
       const res = await axios.post(
-        "https://ai-campus-backend-ivxw.onrender.com/api/chat",
+        "http://localhost:5000/api/chat",
         {
           message: currentMessage,
           role: localStorage.getItem("role"),

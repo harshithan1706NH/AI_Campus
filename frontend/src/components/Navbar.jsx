@@ -1,3 +1,4 @@
+
 import { useNavigate } from "react-router-dom";
 
 function Navbar() {
@@ -7,15 +8,23 @@ function Navbar() {
   const navigate = useNavigate();
 
   const logout = () => {
-    localStorage.clear();
-    navigate("/");
+    localStorage.removeItem("token");
+    localStorage.removeItem("role");
+    localStorage.removeItem("userId");
+
+    navigate("/login", { replace: true });
   };
 
   if (!token) return null;
 
   return (
     <nav className="bg-blue-600 text-white px-6 py-4 flex items-center">
-      <h1 className="font-bold text-xl">
+      <h1
+        className="font-bold text-xl cursor-pointer"
+        onClick={() =>
+          navigate(role === "admin" ? "/dashboard" : "/report")
+        }
+      >
         AI Smart Campus
       </h1>
 
@@ -48,12 +57,21 @@ function Navbar() {
         )}
       </div>
 
-      <button
-        onClick={logout}
-        className="ml-auto bg-red-500 px-4 py-2 rounded"
-      >
-        Logout
-      </button>
+      <div className="ml-auto flex gap-3">
+        <button
+          onClick={() => navigate("/profile")}
+          className="bg-white text-blue-600 px-4 py-2 rounded"
+        >
+          Profile
+        </button>
+
+        <button
+          onClick={logout}
+          className="bg-red-500 px-4 py-2 rounded"
+        >
+          Logout
+        </button>
+      </div>
     </nav>
   );
 }
