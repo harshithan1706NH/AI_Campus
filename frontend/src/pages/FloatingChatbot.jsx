@@ -1,48 +1,97 @@
+
 import { useState } from "react";
 import axios from "axios";
+
+const API_URL = "http://localhost:5000";
 
 export default function FloatingChatbot() {
   const [open, setOpen] = useState(false);
   const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
+
   const [messages, setMessages] = useState([
     {
-      sender: "bot",
-      text: "Hi 👋 I am your Campus Assistant",
+      role: "assistant",
+      content: "Hi! I'm your Campus Assistant. How can I help you?",
     },
   ]);
 
   const sendMessage = async () => {
-    if (!message.trim()) return;
+    const current = message.trim();
 
-    const userMsg = { sender: "user", text: message };
-    setMessages((prev) => [...prev, userMsg]);
+    if (!current || loading) return;
 
-    const current = message;
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: "assistant",
+          content: "Your session has expired. Please log in again.",
+        },
+      ]);
+      return;
+    }
+
+    const updatedMessages = [
+      ...messages,
+      { role: "user", content: current },
+    ];
+
+    setMessages(updatedMessages);
     setMessage("");
+    setLoading(true);
 
     try {
-      const res = await axios.post("http://localhost:5000/api/chat", {
-        message: current,
-        role: localStorage.getItem("role"),
-      });
+      const conversation = updatedMessages
+        .filter((item) =>
+          ["user", "assistant"].includes(item.role)
+        )
+        .slice(-10)
+        .map(({ role, content }) => ({ role, content }));
+
+      const response = await axios.post(
+        `${API_URL}/api/chat`,
+        { messages: conversation },
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
+          },
+          timeout: 35000,
+        }
+      );
 
       setMessages((prev) => [
         ...prev,
-        { sender: "bot", text: res.data.reply },
+        {
+          role: "assistant",
+          content: response.data.reply,
+        },
       ]);
-    } catch (err) {
+    } catch (error) {
+      const errorMessage =
+        error.response?.data?.message ||
+        "Unable to connect to the Campus Assistant.";
+
       setMessages((prev) => [
         ...prev,
-        { sender: "bot", text: "Error connecting to server" },
+        {
+          role: "assistant",
+          content: errorMessage,
+        },
       ]);
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
     <>
-      {/* 🔵 Floating Button */}
       <button
-        onClick={() => setOpen(!open)}
+        onClick={() => setOpen((prev) => !prev)}
+        aria-label="Open Campus Assistant"
         style={{
           position: "fixed",
           bottom: "20px",
@@ -52,103 +101,137 @@ export default function FloatingChatbot() {
           borderRadius: "50%",
           backgroundColor: "#4f46e5",
           color: "white",
-          fontSize: "22px",
+          fontSize: "24px",
           border: "none",
           cursor: "pointer",
           zIndex: 9999,
+          boxShadow: "0 4px 12px rgba(0,0,0,0.2)",
         }}
       >
-        💬
+        {open ? "×" : "💬"}
       </button>
 
-      {/* 💬 Chat Window */}
       {open && (
         <div
           style={{
             position: "fixed",
-            bottom: "90px",
+            bottom: "95px",
             right: "20px",
-            width: "300px",
-            height: "400px",
+            width: "340px",
+            height: "440px",
+            maxWidth: "calc(100vw - 30px)",
+            maxHeight: "calc(100vh - 120px)",
             backgroundColor: "white",
             border: "1px solid #ddd",
-            borderRadius: "10px",
+            borderRadius: "12px",
             display: "flex",
             flexDirection: "column",
+            overflow: "hidden",
             zIndex: 9999,
+            boxShadow: "0 8px 30px rgba(0,0,0,0.15)",
           }}
         >
-          {/* Header */}
           <div
             style={{
               background: "#4f46e5",
               color: "white",
-              padding: "10px",
-              borderTopLeftRadius: "10px",
-              borderTopRightRadius: "10px",
+              padding: "15px",
+              fontWeight: "600",
             }}
           >
             Campus Assistant
+            <div style={{ fontSize: "12px", opacity: 0.85 }}>
+              Powered by AI
+            </div>
           </div>
 
-          {/* Messages */}
           <div
             style={{
               flex: 1,
-              padding: "10px",
+              padding: "12px",
               overflowY: "auto",
+              background: "#f9fafb",
             }}
           >
-            {messages.map((m, i) => (
+            {messages.map((item, index) => (
               <div
-                key={i}
+                key={index}
                 style={{
-                  textAlign: m.sender === "user" ? "right" : "left",
-                  marginBottom: "8px",
+                  display: "flex",
+                  justifyContent:
+                    item.role === "user" ? "flex-end" : "flex-start",
+                  marginBottom: "10px",
                 }}
               >
-                <span
+                <div
                   style={{
-                    display: "inline-block",
-                    padding: "6px 10px",
-                    borderRadius: "8px",
+                    maxWidth: "85%",
+                    padding: "9px 12px",
+                    borderRadius: "10px",
                     background:
-                      m.sender === "user" ? "#dbeafe" : "#e5e7eb",
+                      item.role === "user" ? "#dbeafe" : "#e5e7eb",
+                    color: "#111827",
+                    fontSize: "14px",
+                    whiteSpace: "pre-wrap",
+                    overflowWrap: "anywhere",
                   }}
                 >
-                  {m.text}
-                </span>
+                  {item.content}
+                </div>
               </div>
             ))}
+
+            {loading && (
+              <div style={{ color: "#6b7280", fontSize: "13px" }}>
+                Campus Assistant is typing...
+              </div>
+            )}
           </div>
 
-          {/* Input */}
-          <div style={{ display: "flex", padding: "10px" }}>
+          <form
+            onSubmit={(event) => {
+              event.preventDefault();
+              sendMessage();
+            }}
+            style={{
+              display: "flex",
+              padding: "10px",
+              borderTop: "1px solid #e5e7eb",
+              gap: "6px",
+            }}
+          >
             <input
               value={message}
-              onChange={(e) => setMessage(e.target.value)}
+              onChange={(event) => setMessage(event.target.value)}
+              placeholder="Ask something..."
+              maxLength={2000}
+              disabled={loading}
               style={{
                 flex: 1,
-                padding: "6px",
-                border: "1px solid #ccc",
-                borderRadius: "6px",
+                minWidth: 0,
+                padding: "10px",
+                border: "1px solid #d1d5db",
+                borderRadius: "7px",
+                outline: "none",
               }}
-              placeholder="Ask something..."
             />
+
             <button
-              onClick={sendMessage}
+              type="submit"
+              disabled={loading || !message.trim()}
               style={{
-                marginLeft: "5px",
-                padding: "6px 10px",
+                padding: "8px 12px",
                 background: "#4f46e5",
                 color: "white",
                 border: "none",
-                borderRadius: "6px",
+                borderRadius: "7px",
+                cursor: "pointer",
+                opacity: loading || !message.trim() ? 0.5 : 1,
               }}
             >
               Send
             </button>
-          </div>
+          </form>
         </div>
       )}
     </>

@@ -2,6 +2,7 @@
 const express = require("express");
 const axios = require("axios");
 const pool = require("../db");
+const cloudinary = require("../config/cloudinary");
 
 const {
   authenticateToken,
@@ -40,6 +41,76 @@ const UUID_REGEX =
 // --------------------------------------------------
 
 const isValidUUID = (id) => UUID_REGEX.test(id);
+
+// Verify that the supplied URL and public ID refer to the same image
+// inside this project's Cloudinary account.
+const isValidCloudinaryImage = (imageUrl, imagePublicId) => {
+  if (
+    typeof imageUrl !== "string" ||
+    typeof imagePublicId !== "string" ||
+    !imageUrl.trim() ||
+    !imagePublicId.trim() ||
+    imagePublicId !== imagePublicId.trim()
+  ) {
+    return false;
+  }
+
+  try {
+    const parsedUrl = new URL(imageUrl);
+
+    if (
+      parsedUrl.protocol !== "https:" ||
+      parsedUrl.hostname !== "res.cloudinary.com" ||
+      parsedUrl.port ||
+      parsedUrl.username ||
+      parsedUrl.password ||
+      parsedUrl.search ||
+      parsedUrl.hash
+    ) {
+      return false;
+    }
+
+    const uploadPrefix = "/dhhei2ult/image/upload/";
+
+    if (!parsedUrl.pathname.startsWith(uploadPrefix)) {
+      return false;
+    }
+
+    const pathAfterUpload = decodeURIComponent(
+      parsedUrl.pathname.slice(uploadPrefix.length)
+    );
+
+    const pathSegments = pathAfterUpload.split("/");
+
+    const versionIndex = pathSegments.findIndex((segment) =>
+      /^v\d+$/.test(segment)
+    );
+
+    if (
+      versionIndex === -1 ||
+      versionIndex === pathSegments.length - 1
+    ) {
+      return false;
+    }
+
+    const publicIdWithExtension = pathSegments
+      .slice(versionIndex + 1)
+      .join("/");
+
+    const publicId = publicIdWithExtension.replace(
+      /\.(jpg|jpeg|png|webp)$/i,
+      ""
+    );
+
+    return (
+      publicId.length > 0 &&
+      publicId === imagePublicId &&
+      !publicId.includes("\\")
+    );
+  } catch {
+    return false;
+  }
+};
 
 const findValidValue = (value, allowedValues) => {
   if (typeof value !== "string") return null;
@@ -111,7 +182,6 @@ const generateTitle = async (description) => {
 // --------------------------------------------------
 
 const predictIssue = async (imageUrl, description) => {
-  // Step 1: Submit the prediction request to the Gradio queue.
   const queueResponse = await axios.post(
     `${ML_API_URL}/gradio_api/call/predict`,
     {
@@ -131,7 +201,6 @@ const predictIssue = async (imageUrl, description) => {
     throw new Error("ML service did not return an event ID.");
   }
 
-  // Step 2: Wait for the queued prediction to complete.
   const resultResponse = await axios.get(
     `${ML_API_URL}/gradio_api/call/predict/${encodeURIComponent(eventId)}`,
     {
@@ -148,8 +217,6 @@ const predictIssue = async (imageUrl, description) => {
       ? resultResponse.data
       : String(resultResponse.data ?? "");
 
-  // Gradio returns Server-Sent Events.
-  // Read the final "complete" event.
   const events = eventStream
     .split(/\r?\n\r?\n/)
     .filter((event) => event.trim());
@@ -286,9 +353,6 @@ const classifyIssueInBackground = async (
         response: error.response?.data,
       }
     );
-
-    // The report has already been saved.
-    // Its NULL classification fields indicate pending classification.
   }
 };
 
@@ -296,6 +360,7 @@ const classifyIssueInBackground = async (
 // STUDENT: SUBMIT ISSUE
 // POST /api/issues
 // Saves the report even if ML is unavailable.
+// Deletes the Cloudinary image if database saving fails.
 // --------------------------------------------------
 
 router.post(
@@ -304,6 +369,12 @@ router.post(
   authorizeRole("STUDENT"),
   async (req, res) => {
     let client;
+
+    // Track the image only after URL/public ID validation.
+    let uploadedImagePublicId = null;
+
+    // Prevent deleting an image after a successful commit.
+    let issueSaved = false;
 
     try {
       const {
@@ -340,26 +411,15 @@ router.post(
         });
       }
 
-      // Validate Cloudinary image URL.
-      let parsedImageUrl;
-
-      try {
-        parsedImageUrl = new URL(imageUrl);
-      } catch {
+      // Validate that the Cloudinary URL and public ID match.
+      if (!isValidCloudinaryImage(imageUrl, imagePublicId)) {
         return res.status(400).json({
-          message: "Invalid image URL.",
+          message: "Invalid Cloudinary image URL or public ID.",
         });
       }
 
-      if (
-        parsedImageUrl.protocol !== "https:" ||
-        parsedImageUrl.hostname !== "res.cloudinary.com" ||
-        !parsedImageUrl.pathname.startsWith("/dhhei2ult/")
-      ) {
-        return res.status(400).json({
-          message: "Invalid Cloudinary image URL.",
-        });
-      }
+      // Only a validated image ID is eligible for cleanup.
+      uploadedImagePublicId = imagePublicId;
 
       // Generate title. Groq failure has a fallback.
       const title = await generateTitle(description.trim());
@@ -415,6 +475,9 @@ router.post(
 
       await client.query("COMMIT");
 
+      // The database transaction has succeeded.
+      issueSaved = true;
+
       // Release the connection before background processing.
       client.release();
       client = null;
@@ -441,6 +504,29 @@ router.post(
       }
 
       console.error("Issue submission error:", error);
+
+      // Delete the uploaded image if the database transaction failed.
+      if (uploadedImagePublicId && !issueSaved) {
+        try {
+          const deletionResult = await cloudinary.uploader.destroy(
+            uploadedImagePublicId,
+            {
+              resource_type: "image",
+              invalidate: true,
+            }
+          );
+
+          console.log(
+            "Cloudinary cleanup result:",
+            deletionResult.result
+          );
+        } catch (cleanupError) {
+          console.error(
+            "Cloudinary image cleanup failed:",
+            cleanupError.message
+          );
+        }
+      }
 
       if (!res.headersSent) {
         return res.status(500).json({

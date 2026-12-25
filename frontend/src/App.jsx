@@ -1,7 +1,12 @@
 
-import { createBrowserRouter, Outlet, RouterProvider } from "react-router-dom";
+import {
+  createBrowserRouter,
+  Outlet,
+  RouterProvider,
+} from "react-router-dom";
 
 import Navbar from "./components/Navbar";
+import FloatingChatbot from "./pages/FloatingChatbot";
 
 import Home from "./pages/Home";
 import Login from "./pages/Login";
@@ -16,10 +21,16 @@ import Chatbot from "./pages/Chatbot";
 import ProtectedRoute from "./components/ProtectedRoute";
 
 function AppLayout() {
+  const role = localStorage.getItem("role")?.toLowerCase();
+
+  const isStudent = role === "student";
+
   return (
     <>
       <Navbar />
       <Outlet />
+
+      {isStudent && <FloatingChatbot />}
     </>
   );
 }
@@ -31,6 +42,7 @@ const router = createBrowserRouter([
       { path: "/", element: <Home /> },
       { path: "/login", element: <Login /> },
       { path: "/register", element: <Register /> },
+
       {
         path: "/report",
         element: (
@@ -39,6 +51,7 @@ const router = createBrowserRouter([
           </ProtectedRoute>
         ),
       },
+
       {
         path: "/my-issues",
         element: (
@@ -47,6 +60,7 @@ const router = createBrowserRouter([
           </ProtectedRoute>
         ),
       },
+
       {
         path: "/my-issues/:id",
         element: (
@@ -55,6 +69,7 @@ const router = createBrowserRouter([
           </ProtectedRoute>
         ),
       },
+
       {
         path: "/dashboard",
         element: (
@@ -63,6 +78,7 @@ const router = createBrowserRouter([
           </ProtectedRoute>
         ),
       },
+
       {
         path: "/profile",
         element: (
@@ -71,7 +87,15 @@ const router = createBrowserRouter([
           </ProtectedRoute>
         ),
       },
-      { path: "/chat", element: <Chatbot /> },
+
+      {
+        path: "/chat",
+        element: (
+          <ProtectedRoute roleRequired="student">
+            <Chatbot />
+          </ProtectedRoute>
+        ),
+      },
     ],
   },
 ]);

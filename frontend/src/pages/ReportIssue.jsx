@@ -1,7 +1,6 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useBlocker, useNavigate } from "react-router-dom";
-import FloatingChatbot from "./FloatingChatbot";
 
 const API_URL = "http://localhost:5000";
 
@@ -9,6 +8,16 @@ const CLOUDINARY_URL =
   "https://api.cloudinary.com/v1_1/dhhei2ult/image/upload";
 
 const UPLOAD_PRESET = "ai_campus_uploads";
+
+const MAX_IMAGE_SIZE = 10 * 1024 * 1024;
+
+const ALLOWED_IMAGE_TYPES = [
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+];
+
+const ALLOWED_IMAGE_FORMATS = ["jpg", "jpeg", "png", "webp"];
 
 function ReportIssue() {
   const navigate = useNavigate();
@@ -24,7 +33,6 @@ function ReportIssue() {
     description.trim() || location.trim() || image
   );
 
-  // Warn when navigating to another route within the application.
   const blocker = useBlocker(
     ({ currentLocation, nextLocation }) =>
       hasUnsavedData &&
@@ -46,7 +54,6 @@ function ReportIssue() {
     }
   }, [blocker]);
 
-  // Warn when refreshing, closing the tab, or leaving the website.
   useEffect(() => {
     if (!hasUnsavedData || loading) return undefined;
 
@@ -62,7 +69,6 @@ function ReportIssue() {
     };
   }, [hasUnsavedData, loading]);
 
-  // Generate and clean up the image preview URL.
   const imagePreview = useMemo(
     () => (image ? URL.createObjectURL(image) : ""),
     [image]
@@ -79,8 +85,21 @@ function ReportIssue() {
   const handleImageChange = (event) => {
     const selectedImage = event.target.files?.[0] || null;
 
-    if (selectedImage && !selectedImage.type.startsWith("image/")) {
-      setMessage("Please select a valid image file.");
+    if (!selectedImage) {
+      setImage(null);
+      return;
+    }
+
+    if (!ALLOWED_IMAGE_TYPES.includes(selectedImage.type)) {
+      setMessage("Only JPG, PNG and WebP images are allowed.");
+      setMessageType("error");
+      event.target.value = "";
+      setImage(null);
+      return;
+    }
+
+    if (selectedImage.size > MAX_IMAGE_SIZE) {
+      setMessage("Image size cannot exceed 10 MB.");
       setMessageType("error");
       event.target.value = "";
       setImage(null);
@@ -138,6 +157,18 @@ function ReportIssue() {
       return;
     }
 
+    if (!ALLOWED_IMAGE_TYPES.includes(image.type)) {
+      setMessage("Only JPG, PNG and WebP images are allowed.");
+      setMessageType("error");
+      return;
+    }
+
+    if (image.size > MAX_IMAGE_SIZE) {
+      setMessage("Image size cannot exceed 10 MB.");
+      setMessageType("error");
+      return;
+    }
+
     const token = localStorage.getItem("token");
 
     if (!token) {
@@ -151,7 +182,6 @@ function ReportIssue() {
       setMessage("");
       setMessageType("");
 
-      // Step 1: Upload the photograph to Cloudinary.
       setMessage("Uploading photograph...");
       setMessageType("info");
 
@@ -167,13 +197,38 @@ function ReportIssue() {
 
       const uploadData = await uploadResponse.json();
 
-      if (!uploadResponse.ok || !uploadData.secure_url) {
+      const validCloudinaryResponse =
+        uploadResponse.ok &&
+        typeof uploadData.secure_url === "string" &&
+        typeof uploadData.public_id === "string" &&
+        uploadData.resource_type === "image" &&
+        ALLOWED_IMAGE_FORMATS.includes(
+          String(uploadData.format).toLowerCase()
+        ) &&
+        Number(uploadData.bytes) <= MAX_IMAGE_SIZE &&
+        (() => {
+          try {
+            const uploadedUrl = new URL(uploadData.secure_url);
+
+            return (
+              uploadedUrl.protocol === "https:" &&
+              uploadedUrl.hostname === "res.cloudinary.com" &&
+              uploadedUrl.pathname.startsWith(
+                "/dhhei2ult/image/upload/"
+              )
+            );
+          } catch {
+            return false;
+          }
+        })();
+
+      if (!validCloudinaryResponse) {
         throw new Error(
-          uploadData.error?.message || "Photograph upload failed."
+          uploadData.error?.message ||
+            "Invalid image upload response. Please select another photograph."
         );
       }
 
-      // Step 2: Submit the issue to the Express backend.
       setMessage("Processing issue with AI...");
       setMessageType("info");
 
@@ -197,7 +252,6 @@ function ReportIssue() {
         throw new Error(result.message || "Issue submission failed.");
       }
 
-      // Submission succeeded. Clear the form and return to My Issues.
       setDescription("");
       setLocation("");
       setImage(null);
@@ -271,7 +325,7 @@ function ReportIssue() {
             <input
               id="issue-image"
               type="file"
-              accept="image/*"
+              accept="image/jpeg,image/png,image/webp"
               onChange={handleImageChange}
               className="w-full border border-gray-300 p-3 rounded-lg"
               required={!image}
@@ -279,6 +333,7 @@ function ReportIssue() {
             />
 
             <p className="text-sm text-gray-500 mt-1">
+              JPG, PNG or WebP. Maximum file size: 10 MB.
               On supported mobile devices, you can choose a photograph
               from the gallery or use the camera.
             </p>
@@ -334,8 +389,6 @@ function ReportIssue() {
           </div>
         )}
       </div>
-
-      <FloatingChatbot />
     </div>
   );
 }
