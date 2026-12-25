@@ -25,20 +25,32 @@ function Login() {
         password,
       });
 
+      const role = String(res.data.role || "").toLowerCase();
+
+      if (!res.data.token || !res.data.userId) {
+        throw new Error("Invalid login response from server.");
+      }
+
+      if (role !== "admin" && role !== "student") {
+        throw new Error("Invalid user role. Please contact the administrator.");
+      }
+
       localStorage.setItem("token", res.data.token);
-      localStorage.setItem("role", res.data.role);
+      localStorage.setItem("role", role);
       localStorage.setItem("userId", res.data.userId);
 
-      if (res.data.role === "admin") {
-        navigate("/dashboard");
+      if (role === "admin") {
+        navigate("/dashboard", { replace: true });
       } else {
-        navigate("/report");
+        navigate("/report", { replace: true });
       }
     } catch (error) {
       setError(
         error.response?.data?.message ||
+          error.message ||
           "Login failed. Please check your credentials."
       );
+
       console.error("Login error:", error);
     } finally {
       setLoading(false);

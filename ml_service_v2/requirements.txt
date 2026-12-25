@@ -1,0 +1,15 @@
+
+fastapi
+uvicorn
+gradio==6.33.0
+spaces
+requests
+pillow
+
+torch
+transformers
+
+numpy
+scipy
+scikit-learn==1.9.0
+joblib

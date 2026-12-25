@@ -11,7 +11,7 @@ const {
 const router = express.Router();
 
 const ML_API_URL =
-  "https://harshi17-ai-campus-ml.hf.space/predict";
+  "https://harshi17-campus-ml.hf.space";
 
 const GROQ_API_URL =
   "https://api.groq.com/openai/v1/chat/completions";
@@ -106,22 +106,99 @@ const generateTitle = async (description) => {
 
 // --------------------------------------------------
 // ML: CATEGORY AND SEVERITY PREDICTION
-// One attempt. ML does not block report submission.
+// Uses the Gradio queue API.
+// ML does not block report submission.
 // --------------------------------------------------
 
 const predictIssue = async (imageUrl, description) => {
-  const response = await axios.post(
-    ML_API_URL,
+  // Step 1: Submit the prediction request to the Gradio queue.
+  const queueResponse = await axios.post(
+    `${ML_API_URL}/gradio_api/call/predict`,
     {
-      imageUrl,
-      description,
+      data: [imageUrl, description],
     },
     {
       timeout: 45000,
+      headers: {
+        "Content-Type": "application/json",
+      },
     }
   );
 
-  return response.data;
+  const eventId = queueResponse.data?.event_id;
+
+  if (!eventId) {
+    throw new Error("ML service did not return an event ID.");
+  }
+
+  // Step 2: Wait for the queued prediction to complete.
+  const resultResponse = await axios.get(
+    `${ML_API_URL}/gradio_api/call/predict/${encodeURIComponent(eventId)}`,
+    {
+      responseType: "text",
+      timeout: 120000,
+      headers: {
+        Accept: "text/event-stream",
+      },
+    }
+  );
+
+  const eventStream =
+    typeof resultResponse.data === "string"
+      ? resultResponse.data
+      : String(resultResponse.data ?? "");
+
+  // Gradio returns Server-Sent Events.
+  // Read the final "complete" event.
+  const events = eventStream
+    .split(/\r?\n\r?\n/)
+    .filter((event) => event.trim());
+
+  const completeEvent = events.find((event) =>
+    /^event:\s*complete\s*$/m.test(event)
+  );
+
+  const errorEvent = events.find((event) =>
+    /^event:\s*error\s*$/m.test(event)
+  );
+
+  if (!completeEvent) {
+    const errorData = errorEvent
+      ?.split(/\r?\n/)
+      .find((line) => line.startsWith("data:"))
+      ?.slice(5)
+      .trim();
+
+    throw new Error(
+      errorData || "ML prediction did not complete successfully."
+    );
+  }
+
+  const dataLine = completeEvent
+    .split(/\r?\n/)
+    .find((line) => line.startsWith("data:"));
+
+  if (!dataLine) {
+    throw new Error("ML service returned an empty prediction event.");
+  }
+
+  let predictionData;
+
+  try {
+    predictionData = JSON.parse(dataLine.slice(5).trim());
+  } catch {
+    throw new Error("ML service returned invalid JSON.");
+  }
+
+  if (
+    !Array.isArray(predictionData) ||
+    !predictionData[0] ||
+    typeof predictionData[0] !== "object"
+  ) {
+    throw new Error("ML service returned an invalid prediction format.");
+  }
+
+  return predictionData[0];
 };
 
 // --------------------------------------------------
@@ -612,19 +689,20 @@ router.put(
           message: `Cannot change status from ${previousStatus} to ${status}.`,
         });
       }
-        const updatedResult = await client.query(
+
+      const updatedResult = await client.query(
         `UPDATE public.issues
-        SET
-          status = $1::VARCHAR,
-          priority = $2::VARCHAR,
-          resolved_at = CASE
-            WHEN $1::VARCHAR = 'Solved'::VARCHAR
-            THEN COALESCE(resolved_at, NOW())
-            ELSE NULL
-          END,
-          updated_at = NOW()
-        WHERE id = $3
-        RETURNING *`,
+         SET
+           status = $1::VARCHAR,
+           priority = $2::VARCHAR,
+           resolved_at = CASE
+             WHEN $1::VARCHAR = 'Solved'::VARCHAR
+             THEN COALESCE(resolved_at, NOW())
+             ELSE NULL
+           END,
+           updated_at = NOW()
+         WHERE id = $3
+         RETURNING *`,
         [status, priority, id]
       );
 
