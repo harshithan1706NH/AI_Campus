@@ -1,0 +1,77 @@
+image,status,orig_text,orig_category,orig_severity,new_text,new_category,new_severity,reason
+fan1.jpg,excluded_nonvisual,Ceiling fan not rotating in classroom,Electrical,Medium,,Electrical,Medium,Intact ceiling fan on white ceiling; non-rotation not visible in static photo
+fan2.jpg,excluded_nonvisual,Ceiling fan making loud noise,Electrical,Low,,Electrical,Low,Normal classroom with ceiling fans; loud noise cannot be seen in photo
+fan3.jpg,excluded_nonvisual,Fan stopped working completely,Electrical,Medium,,Electrical,Medium,Small (236x172) intact ceiling fan photo; stopped working not visible
+light1.jpg,excluded_nonvisual,Tube light flickering frequently,Electrical,Low,,Electrical,Low,Tube light appears lit and working; flickering not visible in static photo
+light2.jpg,excluded_nonvisual,Classroom light not functioning,Electrical,Medium,,Electrical,Medium,Classroom shows working string/ambient lighting; fault not clearly visible
+socket1.jpg,kept,Damaged electrical socket near desk,Electrical,Medium,Damaged electrical wall socket with missing outer faceplate,Electrical,Medium,Matches visibly; minor wording improvement
+socket2.jpg,updated,Damaged electrical socket on wall,Electrical,Medium,Electrical socket pulled out of wall box with plug attached,Electrical,High,Live internal contacts exposed outside wall box
+switch1.jpg,excluded_watermark,Broken switch board in classroom,Electrical,Medium,,Electrical,Medium,Visible shutterstock.com watermark at bottom of image
+switch2.jpg,kept,Broken switch board on wall,Electrical,Medium,Cracked and broken electrical switchboard on wall,Electrical,Medium,Matches visibly
+wire1.jpg,kept,Exposed electrical wire in corridor,Electrical,High,Exposed electrical wire protruding from hole in wall,Electrical,High,Matches visibly
+wire2.jpg,kept,Exposed electrical wire from switch board,Electrical,High,Exposed electrical wires hanging from removed switchboard box,Electrical,High,Matches visibly
+spark1.jpg,excluded_graphic,Sparking switch near laboratory,Electrical,High,,Electrical,High,Contains large promotional text banner and G4 logo overlay
+spark2.jpg,kept,Sparking switch on wall,Electrical,High,Electrical wall outlet sparking heavily,Electrical,High,Matches visibly (small 235x178 resolution noted)
+panel1.jpg,kept,Electrical panel overheating and on fire in building,Electrical,High,Electrical breaker panel actively on fire,Electrical,High,Matches visibly
+panel2.jpg,kept,Electrical panel overheating and burnt in building,Electrical,High,Heavily burnt and charred electrical breaker panel,Electrical,High,Matches visibly
+wifi1.jpg,excluded_graphic,WiFi unavailable in classroom,Network,Medium,,Network,Medium,"WebP clip-art icon (red crossed-out Wi-Fi symbol), not a real photo"
+wifi2.jpg,kept,Internet not working in lab,Network,Medium,Laptop screen displaying no internet connection warning,Network,Medium,Real photo of connectivity error message
+wifi3.jpg,excluded_graphic,Router offline,Network,Medium,,Network,Medium,Edited graphic with painted red X overlays on router front
+router1.jpg,excluded_graphic,Router showing red warning light,Network,High,,Network,High,Promotional ad banner ('SPECTRUM ROUTER DOWN?')
+router2.jpg,excluded_graphic,Router overheating,Network,High,,Network,High,Stock/composite graphic with sparks drawn over router
+cable1.jpg,updated,Network cable disconnected,Network,Medium,Ethernet patch cables connected to network switch rack with loose cable,Network,Medium,Clarified to match visible switch rack
+cable2.jpg,excluded_mismatch,Damaged ethernet cable,Network,Medium,,Network,Medium,Close-up of intact RJ45 connectors; no visible damage
+server.jpg,excluded_watermark,Campus network down completely,Network,High,,Network,High,Graphic poster ('INTERNET OUTAGE') with shutterstock watermark
+wifi4.jpg,excluded_graphic,Weak WiFi signal in building,Network,Low,,Network,Low,"WebP clip-art icon (Wi-Fi with red X badge), not a real photo"
+wifi5.jpg,excluded_graphic,Frequent internet disconnections,Network,Low,,Network,Low,Stock photo with overlaid Wi-Fi graphic icon
+leak1.jpg,updated,Water leaking from classroom ceiling,Water & Plumbing,High,Water gushing out of wall pipes onto indoor floor,Water & Plumbing,High,Original wrongly said 'classroom ceiling'
+leak2.jpg,updated,Continuous water leakage near corridor,Water & Plumbing,Medium,Water leaking from pipe beneath sink onto wooden floor,Water & Plumbing,Medium,Original wrongly said 'corridor'
+tap1.jpg,updated,Broken water tap in washroom,Water & Plumbing,Medium,Corroded wash basin tap with water running continuously,Water & Plumbing,Low,Tap not visibly broken; matches running/corroded state
+tap2.jpg,updated,Tap left dripping continuously,Water & Plumbing,Low,Water spraying sideways from damaged wall-mounted tap pipe,Water & Plumbing,Medium,"Pressurized spray, upgraded from Low 'dripping'"
+drain1.jpg,kept,Blocked drainage near hostel,Water & Plumbing,High,Blocked open roadside drainage channel filled with debris,Water & Plumbing,High,Matches visibly
+drain2.jpg,kept,Water accumulation due to clogged drain,Water & Plumbing,Medium,Clogged open drain canal with stagnant dirty water and trash,Water & Plumbing,Medium,Matches visibly
+pipe1.jpg,kept,Burst water pipe near academic block,Water & Plumbing,High,Pressurized water spraying from burst outdoor pipe,Water & Plumbing,High,Matches visibly
+pipe2.jpg,updated,Pipe leakage in washroom area,Water & Plumbing,Medium,Pressurized water spraying from damaged underground outdoor pipe,Water & Plumbing,High,Original wrongly said 'washroom area'; upgraded to High
+tank1.jpg,excluded_mismatch,Overhead water tank overflowing,Water & Plumbing,Medium,,Water & Plumbing,Medium,Dry overhead black water tank; no overflow visible
+basin1.jpg,updated,Wash basin leaking water continuously,Water & Plumbing,Low,Heavy water spraying from broken under-sink drain pipe,Water & Plumbing,High,"Major pressurized leak, upgraded from Low"
+clean1.jpg,kept,Classroom floor covered with litter,Cleanliness,Low,Classroom floor covered with scattered paper litter,Cleanliness,Low,Matches visibly
+clean2.jpg,kept,Overflowing dustbin near academic block,Cleanliness,Medium,Overflowing plastic dustbin filled with trash,Cleanliness,Medium,Matches visibly
+clean3.jpg,excluded_watermark,Garbage accumulated near hostel entrance,Cleanliness,Medium,,Cleanliness,Medium,Visible alamy stock photo watermark at bottom
+clean4.jpg,kept,Dirty washroom requiring cleaning,Cleanliness,Medium,Dirty and heavily stained washroom stalls requiring cleaning,Cleanliness,Medium,Matches visibly
+clean5.jpg,updated,Food waste scattered near canteen,Cleanliness,Low,Pile of scattered food waste and vegetable scraps,Cleanliness,Low,Removed unsupported 'near canteen' location
+clean6.jpg,kept,Unclean corridor with trash,Cleanliness,Low,Corridor floor with scattered plastic and paper trash,Cleanliness,Low,Matches visibly
+clean7.jpg,updated,Dust and debris accumulated in classroom,Cleanliness,Low,"Heavily deteriorated classroom with peeling walls, debris, and scattered desks",Cleanliness,Medium,Severe disarray upgraded from Low; corner credit visible
+clean8.jpg,kept,Waste dumped near campus garden,Cleanliness,Medium,Plastic waste and litter dumped in grassy outdoor area,Cleanliness,Medium,Matches visibly
+clean9.jpg,updated,Foul smelling garbage pile near building,Cleanliness,High,"Pile of dumped garbage, cardboard boxes, and broken bulbs outdoors",Cleanliness,Medium,Adjusted from High to Medium per rubric
+clean10.jpg,kept,Unsanitary washroom condition affecting students,Cleanliness,High,Unsanitary stained washroom stall with moss and grime,Cleanliness,High,Matches visibly
+infra1.jpg,kept,Large pothole near campus parking area,Infrastructure,Medium,Large water-filled potholes on asphalt road surface,Infrastructure,Medium,Matches visibly
+infra2.jpg,kept,Damaged road surface near main gate,Infrastructure,Medium,Damaged and potholed asphalt road surface,Infrastructure,Medium,Matches visibly
+infra3.jpg,kept,Crack visible on classroom wall,Infrastructure,Medium,Branching cracks visible on white plaster wall,Infrastructure,Medium,Matches visibly
+infra4.jpg,kept,Severe wall damage in academic block,Infrastructure,High,Severe wide structural crack on plaster wall,Infrastructure,High,Matches visibly
+infra5.jpg,kept,Broken pavement causing walking difficulty,Infrastructure,Medium,Broken and heaved concrete sidewalk slab,Infrastructure,Medium,Matches visibly
+infra6.jpg,kept,Ceiling crack observed in classroom,Infrastructure,High,Large crack and peeling seam on indoor ceiling,Infrastructure,High,Matches visibly
+infra7.jpg,kept,Damaged staircase posing safety risk,Infrastructure,High,Deteriorated indoor staircase with peeling walls and debris,Infrastructure,High,Matches visibly
+infra8.jpg,kept,Uneven pathway near hostel building,Infrastructure,Low,Uneven cracked concrete pathway uplifted by tree roots,Infrastructure,Low,Matches visibly
+infra9.jpg,kept,Broken campus signboard,Infrastructure,Low,Broken signboard pieces lying on grass,Infrastructure,Low,Matches visibly
+infra10.jpg,kept,Structural damage on glass window,Infrastructure,High,Shattered glass pane in window frame,Infrastructure,High,Matches visibly
+infra11.jpg,kept,Broken window,Infrastructure,High,Broken window glass with large jagged hole,Infrastructure,High,Matches visibly
+furn1.jpg,kept,Broken chair in classroom,Furniture & Equipment,Low,Cracked and broken white plastic chair,Furniture & Equipment,Low,Matches visibly
+furn2.jpg,updated,Damaged desk requiring repair,Furniture & Equipment,Low,Damaged wooden cabinet with broken side and front panels,Furniture & Equipment,Low,Original said 'desk'; image shows wooden cabinet
+furn3.jpg,kept,Broken classroom bench,Furniture & Equipment,Medium,Outdoor bench with broken and damaged wooden slats,Furniture & Equipment,Medium,Matches visibly
+furn4.jpg,excluded_nonvisual,Projector not functioning during lecture,Furniture & Equipment,Medium,,Furniture & Equipment,Medium,Projector visibly powered on and projecting blue light; fault not visible
+furn5.jpg,updated,Computer system not working in lab,Furniture & Equipment,Medium,Computer monitor with cracked and distorted LCD screen,Furniture & Equipment,Medium,More accurate description of visible damage
+furn6.jpg,updated,Damaged laboratory equipment,Furniture & Equipment,High,Scattered laboratory pipettes and glassware on bench,Furniture & Equipment,Low,No broken items clearly visible; adjusted to Low
+furn7.jpg,excluded_graphic,Whiteboard damaged and unusable,Furniture & Equipment,Low,,Furniture & Equipment,Low,"iPad screenshot with status bar (13:26 Sat 19 Mar, 82%) of messy whiteboard"
+furn8.jpg,kept,Broken cupboard in department office,Furniture & Equipment,Low,Broken wooden cupboard hinge ripped from particleboard door,Furniture & Equipment,Low,Matches visibly
+furn9.jpg,updated,Multiple classroom chairs damaged,Furniture & Equipment,Medium,Old wooden chairs piled haphazardly inside room,Furniture & Equipment,Low,Downgraded from Medium; chairs appear stacked rather than broken
+furn10.jpg,excluded_mismatch,Critical lab equipment failure affecting practical sessions,Furniture & Equipment,High,,Furniture & Equipment,High,Normal lab photo with researcher working; no equipment failure visible
+safe1.jpg,kept,Snake spotted near campus garden,Safety & Security,High,Black snake spotted in outdoor grassy area on log,Safety & Security,High,Matches visibly
+safe2.jpg,kept,Stray dog roaming near hostel,Safety & Security,Medium,Two stray dogs resting on outdoor pathway,Safety & Security,Medium,Matches visibly
+safe3.jpg,kept,Broken gate allowing unrestricted access,Safety & Security,High,Bent and broken wrought-iron fence gate creating opening,Safety & Security,High,Matches visibly
+safe4.jpg,excluded_mismatch,Fire extinguisher missing from corridor,Safety & Security,High,,Safety & Security,High,"Tiny (234x132) photo of fire extinguisher ON FIRE, opposite of 'missing'"
+safe5.jpg,excluded_mismatch,Emergency exit blocked by furniture,Safety & Security,High,,Safety & Security,High,Open clear emergency exit door; no furniture blocking exit
+safe6.jpg,excluded_mismatch,Unauthorized person entering restricted area,Safety & Security,High,,Safety & Security,High,Empty doorway with restricted-area sign; no unauthorized person visible
+safe7.jpg,kept,Poor lighting near hostel pathway,Safety & Security,Medium,Poorly lit dark roadway pathway with single streetlight at night,Safety & Security,Medium,Matches visibly
+safe8.jpg,excluded_mismatch,Damaged security fence near campus boundary,Safety & Security,Medium,,Safety & Security,Medium,Intact barbed-wire chain-link fence; no damage visible
+safe9.jpg,kept,Suspicious unattended bag found in building,Safety & Security,High,Unattended worn canvas bag lying on concrete surface,Safety & Security,High,Matches visibly
+safe10.jpg,kept,Unsafe open manhole near walkway,Safety & Security,High,Partially open displaced manhole cover on walkway,Safety & Security,High,Matches visibly

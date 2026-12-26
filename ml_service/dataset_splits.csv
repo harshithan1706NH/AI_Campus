@@ -1,0 +1,210 @@
+image,text,category,severity,split
+wm_clean_05.jpg,Severely overflowing waste dumpsters with scattered garbage and stray animals,Cleanliness,High,test
+wm_clean_13.jpg,Heavy illegal waste dump slope covered with plastic and debris,Cleanliness,High,val
+wm_clean_14.jpg,"Illegally dumped appliances, crates, and waste along outdoor path",Cleanliness,High,train
+wm_clean_11.jpg,Large illegal garbage dump piled along wooded outdoor area,Cleanliness,High,train
+wm_clean_19.jpg,Very dirty public toilet stall with litter and wet debris on floor,Cleanliness,High,train
+clean10.jpg,Unsanitary stained washroom stall with moss and grime,Cleanliness,High,train
+wm_clean_16.jpg,Severely filthy bathroom floor and tub covered in grime and debris,Cleanliness,High,train
+wm_clean_01.jpg,Outdoor recycling bins with cardboard box left beside them,Cleanliness,Low,test
+wm_clean_22.jpg,Abandoned food waste bowl and bottles scattered on ground,Cleanliness,Low,val
+wm_clean_24.jpg,Scattered candy wrappers and litter across wooden floor,Cleanliness,Low,train
+clean1.jpg,Classroom floor covered with scattered paper litter,Cleanliness,Low,train
+wm_clean_04.jpg,Full street dustbin filled to rim with wrappers and bottles,Cleanliness,Low,train
+wm_clean_21.jpg,Discarded plastic bag litter left on grassy ground,Cleanliness,Low,train
+wm_clean_20.jpg,Stained aging stainless steel urinal trough on tiled floor,Cleanliness,Low,train
+clean5.jpg,Pile of scattered food waste and vegetable scraps,Cleanliness,Low,train
+clean6.jpg,Corridor floor with scattered plastic and paper trash,Cleanliness,Low,train
+clean7.jpg,"Heavily deteriorated classroom with peeling walls, debris, and scattered desks",Cleanliness,Medium,test
+wm_clean_17.jpg,Clogged heavily encrusted urinal drain inside washroom,Cleanliness,Medium,test
+wm_clean_09.jpg,Overflowing wheeled waste container packed with plastic trash bags,Cleanliness,Medium,test
+wm_clean_06.jpg,Overfilled commercial dumpsters with trash spilled beside them,Cleanliness,Medium,val
+clean9.jpg,"Pile of dumped garbage, cardboard boxes, and broken bulbs outdoors",Cleanliness,Medium,val
+wm_clean_03.jpg,Overflowing outdoor trash bin stuffed with disposable cups,Cleanliness,Medium,val
+wm_clean_02.jpg,Overflowing recycling container with scattered paper pile on ground,Cleanliness,Medium,train
+wm_clean_12.jpg,"Dumped mattress, furniture, and trash bags blocking sidewalk",Cleanliness,Medium,train
+wm_clean_10.jpg,Overflowing green mesh trash bin packed with cups and litter,Cleanliness,Medium,train
+wm_clean_18.jpg,Dirty public toilet cubicle with toilet paper scattered on floor,Cleanliness,Medium,train
+wm_clean_08.jpg,Overflowing street trash bin with scattered paper litter on sidewalk,Cleanliness,Medium,train
+wm_clean_07.jpg,Overflowing metal street bin with garbage bag dumped at base,Cleanliness,Medium,train
+wm_clean_15.jpg,Litter and plastic garbage dumped down grassy hillside,Cleanliness,Medium,train
+clean8.jpg,Plastic waste and litter dumped in grassy outdoor area,Cleanliness,Medium,train
+wm_clean_23.jpg,Dark tunnel walkway littered with bottles and scattered trash,Cleanliness,Medium,train
+clean2.jpg,Overflowing plastic dustbin filled with trash,Cleanliness,Medium,train
+clean4.jpg,Dirty and heavily stained washroom stalls requiring cleaning,Cleanliness,Medium,train
+wm_elec_02.jpg,Open outdoor concrete drain pit containing exposed electrical cables,Electrical,High,test
+wm_elec_04.jpg,Unsafe improvised electrical wiring wrapped directly onto plug prongs,Electrical,High,test
+spark2.jpg,Electrical wall outlet sparking heavily,Electrical,High,val
+wm_elec_16.jpg,Arc-damaged burnt industrial electrical fuse assembly,Electrical,High,val
+wm_elec_14.jpg,Burnt and charred high-voltage electrical switchgear panel,Electrical,High,train
+wm_elec_19.jpg,Roadway asphalt damaged and scarred by fallen energized power line,Electrical,High,train
+wire1.jpg,Exposed electrical wire protruding from hole in wall,Electrical,High,train
+wm_elec_18.jpg,Burned and scorched electrical wall outlet receptacle,Electrical,High,train
+panel2.jpg,Heavily burnt and charred electrical breaker panel,Electrical,High,train
+wm_elec_01.jpg,Water-damaged building wall with rusted exposed electrical conduit and wires,Electrical,High,train
+wire2.jpg,Exposed electrical wires hanging from removed switchboard box,Electrical,High,train
+socket2.jpg,Electrical socket pulled out of wall box with plug attached,Electrical,High,train
+wm_elec_17.jpg,Electrical overhead utility wire actively on fire with dark smoke,Electrical,High,train
+panel1.jpg,Electrical breaker panel actively on fire,Electrical,High,train
+wm_elec_07.jpg,Open damaged circuit breaker box with tangled bare internal wires,Electrical,High,train
+wm_elec_12.jpg,Blown small glass cylindrical electrical fuse,Electrical,Low,test
+wm_elec_11.jpg,Weathered open CFL light fixture mounted on exterior wall,Electrical,Low,train
+wm_elec_10.jpg,Exposed ceiling electrical junction box with loose wire running across concrete,Electrical,Low,train
+wm_elec_03.jpg,Exposed bare incandescent light bulb hanging from outdoor pipe,Electrical,Low,train
+wm_elec_05.jpg,Open electrical fuse box panel with crowded disorganized wiring,Electrical,Medium,test
+wm_elec_15.jpg,Charred and burnt cylindrical cartridge electrical fuse,Electrical,Medium,val
+switch2.jpg,Cracked and broken electrical switchboard on wall,Electrical,Medium,train
+wm_elec_09.jpg,Unenclosed electrical terminal block with exposed colored wires,Electrical,Medium,train
+wm_elec_06.jpg,Open weathered electrical meter and breaker box with exposed wires,Electrical,Medium,train
+socket1.jpg,Damaged electrical wall socket with missing outer faceplate,Electrical,Medium,train
+wm_elec_13.jpg,Opened plastic power adapter revealing burnt internal fuse,Electrical,Medium,train
+wm_elec_08.jpg,Exposed unshaded glass light bulb socket mounted on outdoor cable,Electrical,Medium,train
+wm_furn_04.jpg,Completely collapsed broken green wooden bench,Furniture & Equipment,High,test
+wm_furn_02.jpg,Smashed and collapsed wooden bench lying broken on grass,Furniture & Equipment,High,val
+wm_furn_09.jpg,Broken brown wooden bench with snapped seat planks,Furniture & Equipment,High,train
+wm_furn_16.jpg,"Large pile of broken wooden desks, cabinets, and damaged furniture",Furniture & Equipment,High,train
+wm_furn_06.jpg,Smashed broken wooden bench frame with collapsed seat,Furniture & Equipment,High,train
+wm_furn_11.jpg,Overturned rusted cabinets and broken desks inside abandoned classroom,Furniture & Equipment,High,train
+wm_furn_01.jpg,Weathered rusted outdoor metal bench overgrown with weeds,Furniture & Equipment,Low,test
+wm_furn_08.jpg,Old worn wooden bench with mossy rotting slats,Furniture & Equipment,Low,test
+furn9.jpg,Old wooden chairs piled haphazardly inside room,Furniture & Equipment,Low,val
+wm_furn_18.jpg,Overloaded cluttered student desk stacked high with books,Furniture & Equipment,Low,val
+wm_furn_13.jpg,Room floor with overturned wooden benches and scattered litter,Furniture & Equipment,Low,train
+furn6.jpg,Scattered laboratory pipettes and glassware on bench,Furniture & Equipment,Low,train
+wm_furn_07.jpg,Green wooden bench missing one seat plank,Furniture & Equipment,Low,train
+furn8.jpg,Broken wooden cupboard hinge ripped from particleboard door,Furniture & Equipment,Low,train
+furn1.jpg,Cracked and broken white plastic chair,Furniture & Equipment,Low,train
+furn2.jpg,Damaged wooden cabinet with broken side and front panels,Furniture & Equipment,Low,train
+furn3.jpg,Outdoor bench with broken and damaged wooden slats,Furniture & Equipment,Medium,test
+wm_furn_05.jpg,Broken green park bench missing backrest slats,Furniture & Equipment,Medium,test
+wm_furn_19.jpg,Abandoned rusted broken metal-frame school desk chair,Furniture & Equipment,Medium,val
+wm_furn_14.jpg,Damaged torn armchairs dumped on grassy field,Furniture & Equipment,Medium,val
+wm_furn_17.jpg,Tilted damaged outdoor wooden bench table leaning sideways,Furniture & Equipment,Medium,train
+wm_furn_03.jpg,Damaged outdoor bench wrapped with yellow caution tape,Furniture & Equipment,Medium,train
+furn5.jpg,Computer monitor with cracked and distorted LCD screen,Furniture & Equipment,Medium,train
+wm_furn_12.jpg,Broken wooden table and overturned chairs abandoned outdoors,Furniture & Equipment,Medium,train
+wm_furn_15.jpg,"Pile of dumped broken office chairs, desks, and furniture outdoors",Furniture & Equipment,Medium,train
+wm_furn_10.jpg,Broken cast-iron and wooden bench missing slats,Furniture & Equipment,Medium,train
+wm_infra_12.jpg,Damaged wooden boardwalk cordoned off with caution tape,Infrastructure,High,test
+infra4.jpg,Severe wide structural crack on plaster wall,Infrastructure,High,test
+infra11.jpg,Broken window glass with large jagged hole,Infrastructure,High,val
+wm_infra_14.jpg,Large shattered glass storefront window pane,Infrastructure,High,val
+wm_infra_08.jpg,Severely crumbled concrete sidewalk corner with exposed utility hole,Infrastructure,High,train
+wm_infra_13.jpg,Collapsed sinkhole opening in snow-covered sidewalk,Infrastructure,High,train
+wm_infra_15.jpg,Deteriorated building facade with broken windows and peeling plaster,Infrastructure,High,train
+infra10.jpg,Shattered glass pane in window frame,Infrastructure,High,train
+infra7.jpg,Deteriorated indoor staircase with peeling walls and debris,Infrastructure,High,train
+infra6.jpg,Large crack and peeling seam on indoor ceiling,Infrastructure,High,train
+wm_infra_16.jpg,Shattered glass door pane with visible impact hole,Infrastructure,High,train
+wm_infra_17.jpg,Collapsed damaged outdoor wooden staircase steps,Infrastructure,High,train
+wm_infra_20.jpg,Heavily rusted weathered metal signboard,Infrastructure,Low,test
+wm_infra_06.jpg,Alligator cracking and shallow pothole on asphalt road,Infrastructure,Low,val
+wm_infra_07.jpg,Small worn pothole patch on asphalt ground,Infrastructure,Low,train
+infra9.jpg,Broken signboard pieces lying on grass,Infrastructure,Low,train
+infra8.jpg,Uneven cracked concrete pathway uplifted by tree roots,Infrastructure,Low,train
+wm_infra_03.jpg,Shallow worn crack and small pothole along paved road,Infrastructure,Low,train
+wm_infra_09.jpg,Cracked concrete sidewalk slabs with minor gaps,Infrastructure,Low,train
+infra3.jpg,Branching cracks visible on white plaster wall,Infrastructure,Medium,test
+wm_infra_18.jpg,Rusted deteriorating outdoor metal spiral staircase,Infrastructure,Medium,test
+infra1.jpg,Large water-filled potholes on asphalt road surface,Infrastructure,Medium,val
+wm_infra_19.jpg,Crumbling damaged outdoor brick staircase steps,Infrastructure,Medium,val
+wm_infra_21.jpg,Bent and damaged street signboard mounted on wall,Infrastructure,Medium,train
+wm_infra_05.jpg,Deep jagged asphalt pothole filled with dry leaves,Infrastructure,Medium,train
+wm_infra_10.jpg,Broken crumbled concrete sidewalk around tree root,Infrastructure,Medium,train
+wm_infra_11.jpg,Dislodged uneven brick sidewalk section,Infrastructure,Medium,train
+wm_infra_02.jpg,Deep cracked pothole beside concrete road curb,Infrastructure,Medium,train
+infra5.jpg,Broken and heaved concrete sidewalk slab,Infrastructure,Medium,train
+infra2.jpg,Damaged and potholed asphalt road surface,Infrastructure,Medium,train
+wm_infra_01.jpg,Asphalt road pothole filled with loose gravel,Infrastructure,Medium,train
+wm_infra_04.jpg,Asphalt street pothole containing trash debris,Infrastructure,Medium,train
+wm_net_04.jpg,Severely tangled blue ethernet cables overflowing network switch closet,Network,High,test
+wm_net_24.jpg,Dense tangled mass of telecom cables hanging across building facade,Network,High,val
+wm_net_23.jpg,Severely tangled telecom rack with chaotic overflowing wiring,Network,High,train
+wm_net_18.jpg,Severely tangled rack covered with dangling network and telecom wires,Network,High,train
+wm_net_25.jpg,Overloaded messy tangle of overhead telecom cables on street pole,Network,High,train
+wm_net_11.jpg,Damaged ethernet cable protruding through wall with frayed exposed wires,Network,High,train
+wm_net_16.jpg,Cluttered desk area with tangled USB hubs and data cables,Network,Low,test
+wm_net_03.jpg,Open network server rack cabinet with messy patch cables,Network,Low,val
+wm_net_01.jpg,Open outdoor fiber-optic telecom cabinet with exposed patch panels,Network,Low,train
+wm_net_05.jpg,Exposed open network equipment rack with loose hanging cables,Network,Low,train
+wm_net_06.jpg,Network server cabinet with thick orange cable bundle spilling out side,Network,Low,train
+wm_net_17.jpg,Room floor cluttered with tangled power and network cables,Network,Low,train
+wm_net_02.jpg,Optical network patch panel with dense arching yellow fiber cables,Network,Low,train
+wm_net_12.jpg,Loose tangled red and white ethernet patch cables plugged into switch,Network,Low,train
+wm_net_15.jpg,Pile of loose tangled white ethernet patch cables on workbench,Network,Low,train
+wifi2.jpg,Laptop screen displaying no internet connection warning,Network,Medium,test
+wm_net_14.jpg,Open dual LAN wall socket plate with exposed Cat-5 wiring,Network,Medium,test
+wm_net_20.jpg,Open wall network box with messy hanging cables along attic wall,Network,Medium,val
+wm_net_10.jpg,Stripped Cat-5 ethernet cable exposing inner twisted-pair wires,Network,Medium,val
+wm_net_09.jpg,Tightly packed tangled green and blue ethernet cables in network rack,Network,Medium,train
+wm_net_19.jpg,Damaged exposed exterior wall telecom box with hanging cables,Network,Medium,train
+wm_net_08.jpg,Dense cramped patch panel cabling inside network switch rack,Network,Medium,train
+wm_net_26.jpg,Exposed outdoor telecom splice box with cables fixed across wall,Network,Medium,train
+wm_net_13.jpg,Overhead computer lab tray overloaded with tangled red and blue cables,Network,Medium,train
+wm_net_22.jpg,Open telecom distribution cabinet with tangled vertical wires,Network,Medium,train
+wm_net_21.jpg,Crowded vertical shaft filled with dangling unorganized data cables,Network,Medium,train
+wm_net_07.jpg,Open telecom rack with messy tangled blue and white patch cables,Network,Medium,train
+cable1.jpg,Ethernet patch cables connected to network switch rack with loose cable,Network,Medium,train
+safe10.jpg,Partially open displaced manhole cover on walkway,Safety & Security,High,test
+wm_safe_07.jpg,Emergency exit doorway blocked by stacked boxes and metal cart,Safety & Security,High,test
+wm_safe_13.jpg,Missing gap opening in green metal security perimeter fence,Safety & Security,High,val
+wm_safe_15.jpg,Broken concrete security fence panel with large gaping hole,Safety & Security,High,val
+safe9.jpg,Unattended worn canvas bag lying on concrete surface,Safety & Security,High,train
+wm_safe_02.jpg,Shattered safety glass covering paved ground at stop,Safety & Security,High,train
+wm_safe_03.jpg,Large jagged broken glass shards scattered on paved walkway,Safety & Security,High,train
+wm_safe_01.jpg,Shattered glass shards scattered across indoor tiled hallway,Safety & Security,High,train
+wm_safe_16.jpg,Fallen metal perimeter fence obstructing public walkway,Safety & Security,High,train
+safe3.jpg,Bent and broken wrought-iron fence gate creating opening,Safety & Security,High,train
+wm_safe_14.jpg,Collapsed tangled temporary security fence on construction site,Safety & Security,High,train
+safe1.jpg,Black snake spotted in outdoor grassy area on log,Safety & Security,High,train
+wm_safe_11.jpg,Fallen tree blocking walkway and crushing perimeter chain-link fence,Safety & Security,High,train
+wm_safe_22.jpg,Orange and yellow safety cones marking walkway hazard,Safety & Security,Low,test
+wm_safe_23.jpg,Fallen yellow wet floor warning sign covered in wet leaves,Safety & Security,Low,val
+wm_safe_20.jpg,Yellow wet floor caution cones placed along outdoor plaza walkway,Safety & Security,Low,train
+wm_safe_18.jpg,Row of orange wet-floor caution cones placed on indoor walkway,Safety & Security,Low,train
+wm_safe_21.jpg,Yellow caution wet floor sign on glossy tiled entrance floor,Safety & Security,Low,train
+wm_safe_19.jpg,Yellow wet floor caution sign placed near escalator entrance,Safety & Security,Low,train
+wm_safe_10.jpg,Tilted rusted damaged metal perimeter fence along footpath,Safety & Security,Medium,test
+wm_safe_24.jpg,Stray dog roaming across open outdoor walkway,Safety & Security,Medium,test
+wm_safe_08.jpg,Fire extinguisher pressure gauge nearing low-pressure zone,Safety & Security,Medium,val
+safe2.jpg,Two stray dogs resting on outdoor pathway,Safety & Security,Medium,val
+wm_safe_09.jpg,Bent damaged metal fence beside fallen tree stump,Safety & Security,Medium,train
+wm_safe_25.jpg,Multiple stray dogs resting along roadside bus stop,Safety & Security,Medium,train
+wm_safe_17.jpg,Indoor corridor obstructed by maintenance work and wet floor signs,Safety & Security,Medium,train
+wm_safe_05.jpg,Shattered clear glass bottle pieces on concrete surface,Safety & Security,Medium,train
+wm_safe_06.jpg,Multiple broken brown glass bottles scattered on paved path,Safety & Security,Medium,train
+safe7.jpg,Poorly lit dark roadway pathway with single streetlight at night,Safety & Security,Medium,train
+wm_safe_26.jpg,Two stray dogs resting on dirt outdoor walkway,Safety & Security,Medium,train
+wm_safe_04.jpg,Broken glass bottles shattered across stone walkway,Safety & Security,Medium,train
+wm_safe_12.jpg,Torn sagging chain-link fence beside cracked paved area,Safety & Security,Medium,train
+pipe1.jpg,Pressurized water spraying from burst outdoor pipe,Water & Plumbing,High,test
+wm_water_05.jpg,Burst water main gushing upward from paved street surface,Water & Plumbing,High,test
+wm_water_19.jpg,Cracked asphalt road with burst underground water pipe leaking,Water & Plumbing,High,val
+wm_water_02.jpg,Burst outdoor water pipe shooting tall jet of water into air,Water & Plumbing,High,val
+wm_water_04.jpg,Burst underground water main gushing heavily near brick building,Water & Plumbing,High,train
+wm_water_08.jpg,Flooded alleyway filled with deep standing water after storm,Water & Plumbing,High,train
+wm_water_16.jpg,Severely flooded parking lot submerging parked car wheels,Water & Plumbing,High,train
+pipe2.jpg,Pressurized water spraying from damaged underground outdoor pipe,Water & Plumbing,High,train
+basin1.jpg,Heavy water spraying from broken under-sink drain pipe,Water & Plumbing,High,train
+wm_water_01.jpg,Excavated burst water main pipe surrounded by flooded trench,Water & Plumbing,High,train
+drain1.jpg,Blocked open roadside drainage channel filled with debris,Water & Plumbing,High,train
+leak1.jpg,Water gushing out of wall pipes onto indoor floor,Water & Plumbing,High,train
+wm_water_03.jpg,Burst roadside water pipe spraying pressurized water across sidewalk,Water & Plumbing,High,train
+wm_water_14.jpg,Washroom plaster ceiling with minor water infiltration stain,Water & Plumbing,Low,test
+wm_water_15.jpg,Bubbling damp water infiltration stain on indoor ceiling,Water & Plumbing,Low,val
+wm_water_18.jpg,Standing puddle of rainwater pooling beside asphalt storm drain grate,Water & Plumbing,Low,train
+wm_water_13.jpg,Minor leaking outdoor water pipe with collection bucket underneath,Water & Plumbing,Low,train
+wm_water_17.jpg,Concrete storm drain grate surrounded by weeds and open channel,Water & Plumbing,Low,train
+tap1.jpg,Corroded wash basin tap with water running continuously,Water & Plumbing,Low,train
+leak2.jpg,Water leaking from pipe beneath sink onto wooden floor,Water & Plumbing,Medium,test
+wm_water_06.jpg,Ruptured outdoor hot-water pipe releasing steam and leaking water,Water & Plumbing,Medium,test
+wm_water_09.jpg,Water-damaged corroded steel beams under floor structure,Water & Plumbing,Medium,val
+wm_water_21.jpg,Muddy water pooled across road from leaking supply pipe,Water & Plumbing,Medium,val
+wm_water_11.jpg,Leaking water hydrant flooding paved lane,Water & Plumbing,Medium,train
+wm_water_20.jpg,Damaged leaking water supply pipe exposed along road edge,Water & Plumbing,Medium,train
+tap2.jpg,Water spraying sideways from damaged wall-mounted tap pipe,Water & Plumbing,Medium,train
+wm_water_10.jpg,Flood water leaking forcefully through masonry retaining wall,Water & Plumbing,Medium,train
+wm_water_22.jpg,Bubbling underground water leak pooling across road surface,Water & Plumbing,Medium,train
+wm_water_07.jpg,Brown water damage stains and peeling plaster on indoor wall and ceiling,Water & Plumbing,Medium,train
+drain2.jpg,Clogged open drain canal with stagnant dirty water and trash,Water & Plumbing,Medium,train
+wm_water_12.jpg,Damp water leak stains and dark mold spots on indoor ceiling,Water & Plumbing,Medium,train

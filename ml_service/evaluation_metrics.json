@@ -1,0 +1,418 @@
+{
+  "generated_at_utc": "2026-12-26T07:00:26.762285+00:00",
+  "clip_model": "openai/clip-vit-base-patch32",
+  "dataset_size": 209,
+  "feature_dim": 1024,
+  "splits": {
+    "train_plus_val": 176,
+    "test": 33
+  },
+  "category": {
+    "pipeline": "StandardScaler -> LogisticRegression(C=0.1, class_weight=None)",
+    "classes": [
+      "Cleanliness",
+      "Electrical",
+      "Furniture & Equipment",
+      "Infrastructure",
+      "Network",
+      "Safety & Security",
+      "Water & Plumbing"
+    ],
+    "baseline_cv5": {
+      "accuracy": 0.8517,
+      "macro_f1": 0.8527
+    },
+    "cv5": {
+      "accuracy": 0.8947,
+      "macro_f1": 0.8957,
+      "weighted_f1": 0.8948,
+      "report": {
+        "Cleanliness": {
+          "precision": 0.9090909090909091,
+          "recall": 0.9090909090909091,
+          "f1-score": 0.9090909090909091,
+          "support": 33.0
+        },
+        "Electrical": {
+          "precision": 0.9259259259259259,
+          "recall": 0.9259259259259259,
+          "f1-score": 0.9259259259259259,
+          "support": 27.0
+        },
+        "Furniture & Equipment": {
+          "precision": 0.875,
+          "recall": 0.8076923076923077,
+          "f1-score": 0.84,
+          "support": 26.0
+        },
+        "Infrastructure": {
+          "precision": 0.8235294117647058,
+          "recall": 0.875,
+          "f1-score": 0.8484848484848485,
+          "support": 32.0
+        },
+        "Network": {
+          "precision": 1.0,
+          "recall": 0.9642857142857143,
+          "f1-score": 0.9818181818181818,
+          "support": 28.0
+        },
+        "Safety & Security": {
+          "precision": 0.8125,
+          "recall": 0.8125,
+          "f1-score": 0.8125,
+          "support": 32.0
+        },
+        "Water & Plumbing": {
+          "precision": 0.9375,
+          "recall": 0.967741935483871,
+          "f1-score": 0.9523809523809523,
+          "support": 31.0
+        },
+        "accuracy": 0.8947368421052632,
+        "macro avg": {
+          "precision": 0.8976494638259344,
+          "recall": 0.8946052560683897,
+          "f1-score": 0.8957429739572598,
+          "support": 209.0
+        },
+        "weighted avg": {
+          "precision": 0.8955284266816774,
+          "recall": 0.8947368421052632,
+          "f1-score": 0.8947666687379606,
+          "support": 209.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          30,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          25,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          3,
+          0,
+          21,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          28,
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          27,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          0,
+          26,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          30
+        ]
+      ]
+    },
+    "test": {
+      "accuracy": 0.7576,
+      "macro_f1": 0.7585,
+      "weighted_f1": 0.7558,
+      "report": {
+        "Cleanliness": {
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1-score": 0.75,
+          "support": 5.0
+        },
+        "Electrical": {
+          "precision": 0.75,
+          "recall": 0.75,
+          "f1-score": 0.75,
+          "support": 4.0
+        },
+        "Furniture & Equipment": {
+          "precision": 0.7142857142857143,
+          "recall": 1.0,
+          "f1-score": 0.8333333333333334,
+          "support": 5.0
+        },
+        "Infrastructure": {
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1-score": 0.75,
+          "support": 5.0
+        },
+        "Network": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1-score": 0.8571428571428571,
+          "support": 4.0
+        },
+        "Safety & Security": {
+          "precision": 0.6,
+          "recall": 0.6,
+          "f1-score": 0.6,
+          "support": 5.0
+        },
+        "Water & Plumbing": {
+          "precision": 0.625,
+          "recall": 1.0,
+          "f1-score": 0.7692307692307693,
+          "support": 5.0
+        },
+        "accuracy": 0.7575757575757576,
+        "macro avg": {
+          "precision": 0.8127551020408162,
+          "recall": 0.7571428571428571,
+          "f1-score": 0.7585295656724228,
+          "support": 33.0
+        },
+        "weighted avg": {
+          "precision": 0.8089826839826839,
+          "recall": 0.7575757575757576,
+          "f1-score": 0.7557997557997558,
+          "support": 33.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          3,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          3,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          3,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5
+        ]
+      ]
+    },
+    "ablation_cv5": {
+      "image_only_acc": 0.7177,
+      "image_only_macro_f1": 0.7269,
+      "text_only_acc": 0.8947,
+      "text_only_macro_f1": 0.8944,
+      "combined_acc": 0.8947,
+      "combined_macro_f1": 0.8957
+    }
+  },
+  "severity": {
+    "pipeline": "Normalizer('l2') -> LogisticRegression(C=5.0, class_weight=None)",
+    "classes": [
+      "High",
+      "Low",
+      "Medium"
+    ],
+    "baseline_cv5": {
+      "accuracy": 0.5407,
+      "macro_f1": 0.499
+    },
+    "cv5": {
+      "accuracy": 0.5407,
+      "macro_f1": 0.52,
+      "weighted_f1": 0.5327,
+      "report": {
+        "High": {
+          "precision": 0.6103896103896104,
+          "recall": 0.6527777777777778,
+          "f1-score": 0.6308724832214765,
+          "support": 72.0
+        },
+        "Low": {
+          "precision": 0.5517241379310345,
+          "recall": 0.3137254901960784,
+          "f1-score": 0.4,
+          "support": 51.0
+        },
+        "Medium": {
+          "precision": 0.4854368932038835,
+          "recall": 0.5813953488372093,
+          "f1-score": 0.5291005291005291,
+          "support": 86.0
+        },
+        "accuracy": 0.5406698564593302,
+        "macro avg": {
+          "precision": 0.5491835471748427,
+          "recall": 0.5159662056036886,
+          "f1-score": 0.5199910041073352,
+          "support": 209.0
+        },
+        "weighted avg": {
+          "precision": 0.5446581617132473,
+          "recall": 0.5406698564593302,
+          "f1-score": 0.5326577238975684,
+          "support": 209.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          47,
+          3,
+          22
+        ],
+        [
+          4,
+          16,
+          31
+        ],
+        [
+          26,
+          10,
+          50
+        ]
+      ]
+    },
+    "test": {
+      "accuracy": 0.4545,
+      "macro_f1": 0.4476,
+      "weighted_f1": 0.4537,
+      "report": {
+        "High": {
+          "precision": 0.5,
+          "recall": 0.45454545454545453,
+          "f1-score": 0.47619047619047616,
+          "support": 11.0
+        },
+        "Low": {
+          "precision": 0.42857142857142855,
+          "recall": 0.375,
+          "f1-score": 0.4,
+          "support": 8.0
+        },
+        "Medium": {
+          "precision": 0.4375,
+          "recall": 0.5,
+          "f1-score": 0.4666666666666667,
+          "support": 14.0
+        },
+        "accuracy": 0.45454545454545453,
+        "macro avg": {
+          "precision": 0.45535714285714285,
+          "recall": 0.4431818181818182,
+          "f1-score": 0.44761904761904764,
+          "support": 33.0
+        },
+        "weighted avg": {
+          "precision": 0.45616883116883117,
+          "recall": 0.45454545454545453,
+          "f1-score": 0.4536796536796537,
+          "support": 33.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          5,
+          2,
+          4
+        ],
+        [
+          0,
+          3,
+          5
+        ],
+        [
+          5,
+          2,
+          7
+        ]
+      ]
+    },
+    "ablation_cv5": {
+      "image_only_acc": 0.4354,
+      "image_only_macro_f1": 0.3957,
+      "text_only_acc": 0.512,
+      "text_only_macro_f1": 0.5071,
+      "combined_acc": 0.5407,
+      "combined_macro_f1": 0.52
+    }
+  }
+}
