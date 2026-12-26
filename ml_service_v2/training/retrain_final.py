@@ -32,6 +32,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import LabelEncoder, Normalizer, StandardScaler
 
 BASE_DIR = Path(__file__).resolve().parent
+MODEL_DIR = BASE_DIR.parent
 SPLITS_CSV = BASE_DIR / "dataset_splits.csv"
 CACHE_PATH = BASE_DIR / "clip_embeddings.npz"
 REPORT_MD = BASE_DIR / "evaluation_report.md"
@@ -165,16 +166,16 @@ def main() -> None:
         X, img_X, txt_X, df["severity"].tolist(), trainval_idx, test_idx,
     )
 
-    joblib.dump(cat_clf, BASE_DIR / "category_model.pkl")
-    joblib.dump(sev_clf, BASE_DIR / "severity_model.pkl")
-    joblib.dump(cat_enc, BASE_DIR / "category_encoder.pkl")
-    joblib.dump(sev_enc, BASE_DIR / "severity_encoder.pkl")
+    joblib.dump(cat_clf, MODEL_DIR / "category_model.pkl")
+    joblib.dump(sev_clf, MODEL_DIR / "severity_model.pkl")
+    joblib.dump(cat_enc, MODEL_DIR / "category_encoder.pkl")
+    joblib.dump(sev_enc, MODEL_DIR / "severity_encoder.pkl")
 
     # Smoke-test reload matching ml_service_v2/app.py call signature
-    cm_load = joblib.load(BASE_DIR / "category_model.pkl")
-    sm_load = joblib.load(BASE_DIR / "severity_model.pkl")
-    ce_load = joblib.load(BASE_DIR / "category_encoder.pkl")
-    se_load = joblib.load(BASE_DIR / "severity_encoder.pkl")
+    cm_load = joblib.load(MODEL_DIR / "category_model.pkl")
+    sm_load = joblib.load(MODEL_DIR / "severity_model.pkl")
+    ce_load = joblib.load(MODEL_DIR / "category_encoder.pkl")
+    se_load = joblib.load(MODEL_DIR / "severity_encoder.pkl")
     sample = X[0:1]
     c_pred = ce_load.inverse_transform(cm_load.predict(sample))[0]
     s_pred = se_load.inverse_transform(sm_load.predict(sample))[0]

@@ -40,6 +40,7 @@ from sklearn.preprocessing import LabelEncoder
 from transformers import CLIPModel, CLIPProcessor
 
 BASE_DIR = Path(__file__).resolve().parent
+MODEL_DIR = BASE_DIR.parent
 IMG_DIR = BASE_DIR / "images"
 SPLITS_CSV = BASE_DIR / "dataset_splits.csv"
 CACHE_PATH = BASE_DIR / "clip_embeddings.npz"
@@ -274,10 +275,10 @@ def main() -> None:
             shutil.copy2(src, dst)
             print(f"Backed up old {fname} -> {BACKUP_DIR.name}/{fname}")
 
-    joblib.dump(cat_clf, BASE_DIR / "category_model.pkl")
-    joblib.dump(sev_clf, BASE_DIR / "severity_model.pkl")
-    joblib.dump(cat_enc, BASE_DIR / "category_encoder.pkl")
-    joblib.dump(sev_enc, BASE_DIR / "severity_encoder.pkl")
+    joblib.dump(cat_clf, MODEL_DIR / "category_model.pkl")
+    joblib.dump(sev_clf, MODEL_DIR / "severity_model.pkl")
+    joblib.dump(cat_enc, MODEL_DIR / "category_encoder.pkl")
+    joblib.dump(sev_enc, MODEL_DIR / "severity_encoder.pkl")
     print("Saved updated models and encoders to ml_service/ (ml_service_v2/ left untouched).")
 
     # Write JSON metrics
