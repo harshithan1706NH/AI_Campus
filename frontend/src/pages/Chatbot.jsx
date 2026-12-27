@@ -1,5 +1,6 @@
 import { useState } from "react";
 import axios from "axios";
+import { API_URL } from "../config/api";
 
 function Chatbot() {
   const [message, setMessage] = useState("");
@@ -13,26 +14,52 @@ function Chatbot() {
   const [loading, setLoading] = useState(false);
 
   const sendMessage = async () => {
-    if (!message.trim()) return;
+    const currentMessage = message.trim();
+    if (!currentMessage || loading) return;
+
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+      setMessages((prev) => [
+        ...prev,
+        {
+          sender: "bot",
+          text: "Your session has expired. Please log in again.",
+        },
+      ]);
+      return;
+    }
 
     const userMessage = {
       sender: "user",
-      text: message,
+      text: currentMessage,
     };
 
-    setMessages((prev) => [...prev, userMessage]);
-
-    const currentMessage = message;
+    const updatedMessages = [...messages, userMessage];
+    setMessages(updatedMessages);
     setMessage("");
 
     try {
       setLoading(true);
 
+      const conversation = updatedMessages
+        .slice(-10)
+        .map((item) => ({
+          role: item.sender === "user" ? "user" : "assistant",
+          content: item.text,
+        }));
+
       const res = await axios.post(
-        "http://localhost:5000/api/chat",
+        `${API_URL}/api/chat`,
         {
-          message: currentMessage,
-          role: localStorage.getItem("role"),
+          messages: conversation,
+        },
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
+          },
+          timeout: 35000,
         }
       );
 
@@ -50,7 +77,9 @@ function Chatbot() {
         ...prev,
         {
           sender: "bot",
-          text: "Sorry, something went wrong.",
+          text:
+            error.response?.data?.message ||
+            "Sorry, something went wrong.",
         },
       ]);
     } finally {

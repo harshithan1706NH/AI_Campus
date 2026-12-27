@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
+import { API_URL } from "../config/api";
 
 
 function Dashboard() {
@@ -11,7 +12,7 @@ function Dashboard() {
         const userId = localStorage.getItem("userId");
 
         const res = await axios.get(
-          `http://localhost:5000/api/issues/student/${userId}`
+          `${API_URL}/api/issues/student/${userId}`
         );
 
         setIssues(res.data);

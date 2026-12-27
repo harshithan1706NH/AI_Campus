@@ -2,8 +2,7 @@
 import { useCallback, useEffect, useState } from "react";
 import axios from "axios";
 import Analytics from "./Analytics";
-
-const API_URL = "http://localhost:5000";
+import { API_URL } from "../config/api";
 
 const STATUSES = ["Pending", "In Progress", "Solved"];
 const PRIORITIES = ["Critical", "High", "Medium", "Low"];

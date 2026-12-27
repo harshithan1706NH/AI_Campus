@@ -10,9 +10,10 @@ Steps:
    per-class precision/recall/F1, confusion matrices).
 4. Run 5-fold stratified cross-validation across all 209 samples for a low-variance estimate.
 5. Run image-only vs text-only vs image+text ablation on the held-out test split.
-6. Back up existing .pkl artifacts to ml_service/old_models_backup/, retrain the final
-   models on the full 209-sample dataset, and save updated .pkl files in ml_service/.
-   (Does NOT overwrite ml_service_v2/.)
+6. Back up existing deployed .pkl artifacts from ml_service_v2/ into a timestamped folder
+   under ml_service_v2/training/old_models_backup/, retrain the final models on the full
+   dataset, and save candidate .pkl files to ml_service_v2/training/trained_models/ so
+   existing deployed models in ml_service_v2/ are never accidentally overwritten.
 7. Save human-readable evaluation_report.md and machine-readable evaluation_metrics.json.
 """
 
@@ -45,9 +46,16 @@ IMG_DIR = BASE_DIR / "images"
 SPLITS_CSV = BASE_DIR / "dataset_splits.csv"
 CACHE_PATH = BASE_DIR / "clip_embeddings.npz"
 BACKUP_DIR = BASE_DIR / "old_models_backup"
+OUTPUT_DIR = BASE_DIR / "trained_models"
 REPORT_MD = BASE_DIR / "evaluation_report.md"
 METRICS_JSON = BASE_DIR / "evaluation_metrics.json"
 MODEL_NAME = "openai/clip-vit-base-patch32"
+MODEL_FILES = (
+    "category_model.pkl",
+    "severity_model.pkl",
+    "category_encoder.pkl",
+    "severity_encoder.pkl",
+)
 
 
 def extract_or_load_embeddings(df: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:
@@ -203,7 +211,7 @@ def evaluate_task(
     base_cv_acc = accuracy_score(y, base_pred)
     base_cv_mf1 = f1_score(y, base_pred, average="macro", zero_division=0)
 
-    # Fit final model on ALL 209 samples for deployment candidate in ml_service/
+    # Fit final model on ALL samples as a candidate artifact (saved outside MODEL_DIR)
     final_clf = LogisticRegression(
         C=best_params["C"], class_weight=best_params["class_weight"], max_iter=5000, random_state=42
     )
@@ -266,20 +274,30 @@ def main() -> None:
         "Severity", X_all, img_emb, txt_emb, df["severity"].tolist(), train_idx, val_idx, test_idx
     )
 
-    # Back up previous .pkl files before saving newly trained ones
-    BACKUP_DIR.mkdir(exist_ok=True)
-    for fname in ("category_model.pkl", "severity_model.pkl", "category_encoder.pkl", "severity_encoder.pkl"):
-        src = BASE_DIR / fname
-        dst = BACKUP_DIR / fname
-        if src.exists() and not dst.exists():
+    # Back up existing deployed .pkl files from ml_service_v2/ into a timestamped folder
+    run_timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    run_backup_dir = BACKUP_DIR / run_timestamp
+    for fname in MODEL_FILES:
+        src = MODEL_DIR / fname
+        if src.exists():
+            run_backup_dir.mkdir(parents=True, exist_ok=True)
+            dst = run_backup_dir / fname
             shutil.copy2(src, dst)
-            print(f"Backed up old {fname} -> {BACKUP_DIR.name}/{fname}")
+            print(f"Backed up deployed {fname} -> {run_backup_dir.relative_to(BASE_DIR)}/{fname}")
 
-    joblib.dump(cat_clf, MODEL_DIR / "category_model.pkl")
-    joblib.dump(sev_clf, MODEL_DIR / "severity_model.pkl")
-    joblib.dump(cat_enc, MODEL_DIR / "category_encoder.pkl")
-    joblib.dump(sev_enc, MODEL_DIR / "severity_encoder.pkl")
-    print("Saved updated models and encoders to ml_service/ (ml_service_v2/ left untouched).")
+    # Save newly trained candidate artifacts separately so deployed models are never overwritten
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    if OUTPUT_DIR.resolve() == MODEL_DIR.resolve():
+        raise RuntimeError("Refusing to write training outputs directly into deployed MODEL_DIR.")
+
+    joblib.dump(cat_clf, OUTPUT_DIR / "category_model.pkl")
+    joblib.dump(sev_clf, OUTPUT_DIR / "severity_model.pkl")
+    joblib.dump(cat_enc, OUTPUT_DIR / "category_encoder.pkl")
+    joblib.dump(sev_enc, OUTPUT_DIR / "severity_encoder.pkl")
+    print(
+        f"Saved candidate models and encoders to {OUTPUT_DIR} "
+        "(deployed models in ml_service_v2/ were NOT overwritten)."
+    )
 
     # Write JSON metrics
     payload = {
@@ -331,9 +349,9 @@ def main() -> None:
 
 Generated on: `{payload['generated_at_utc']}`
 Feature extractor: `{MODEL_NAME}` (frozen, concatenated 512-D image + 512-D text = `1024-D`)
-Dataset: `ml_service/dataset_splits.csv` (`{len(df)}` verified real photos; `{len(train_idx)}` train / `{len(val_idx)}` val / `{len(test_idx)}` test)
+Dataset: `ml_service_v2/training/dataset_splits.csv` (`{len(df)}` verified real photos; `{len(train_idx)}` train / `{len(val_idx)}` val / `{len(test_idx)}` test)
 
-> **Deployment note:** Old `.pkl` models were backed up to `ml_service/old_models_backup/`. Updated models were saved to `ml_service/`. **`ml_service_v2/` has NOT been overwritten yet.**
+> **Deployment note:** Existing deployed `.pkl` models in `ml_service_v2/` were backed up to `ml_service_v2/training/old_models_backup/{run_timestamp}/` (when present). Candidate models were saved to `ml_service_v2/training/trained_models/`. **Deployed models in `ml_service_v2/` have NOT been overwritten.**
 
 ---
 

@@ -1,8 +1,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useBlocker, useNavigate } from "react-router-dom";
-
-const API_URL = "http://localhost:5000";
+import { API_URL } from "../config/api";
 
 const CLOUDINARY_URL =
   "https://api.cloudinary.com/v1_1/dhhei2ult/image/upload";

@@ -2,8 +2,7 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { useNavigate, useParams } from "react-router-dom";
-
-const API_URL = "http://localhost:5000";
+import { API_URL } from "../config/api";
 
 function IssueDetails() {
   const { id } = useParams();

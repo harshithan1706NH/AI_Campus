@@ -123,7 +123,7 @@ def home():
 # ==================================================
 
 @spaces.GPU(duration=60)
-def predict_with_gpu(
+def predict_issue(
     image_url: str,
     description: str
 ) -> dict[str, str]:
@@ -133,6 +133,7 @@ def predict_with_gpu(
 
         response = requests.get(
             image_url,
+            headers={"User-Agent": "SmartCampusMLService/1.0"},
             timeout=30
         )
 
@@ -157,15 +158,14 @@ def predict_with_gpu(
     device = "cuda" if IS_HF_SPACE else "cpu"
 
     try:
-
-        # Move CLIP model to allocated device.
         clip_model.to(device)
 
         inputs = processor(
             text=[description],
             images=image,
             return_tensors="pt",
-            padding=True
+            padding=True,
+            truncation=True
         )
 
         inputs = {
@@ -220,12 +220,8 @@ def predict_with_gpu(
         return result
 
     finally:
-
-        # Release allocated ZeroGPU device.
         if IS_HF_SPACE:
-
             clip_model.to("cpu")
-
             if torch.cuda.is_available():
                 torch.cuda.empty_cache()
 
@@ -244,7 +240,7 @@ def predict_api(
     description: str
 ) -> dict[str, str]:
 
-    return predict_with_gpu(
+    return predict_issue(
         imageUrl,
         description
     )

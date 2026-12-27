@@ -182,6 +182,9 @@ const generateTitle = async (description) => {
 // --------------------------------------------------
 
 const predictIssue = async (imageUrl, description) => {
+  const hfToken = process.env.HF_TOKEN?.trim();
+  const authHeaders = hfToken ? { Authorization: `Bearer ${hfToken}` } : {};
+
   const queueResponse = await axios.post(
     `${ML_API_URL}/gradio_api/call/predict`,
     {
@@ -191,6 +194,7 @@ const predictIssue = async (imageUrl, description) => {
       timeout: 45000,
       headers: {
         "Content-Type": "application/json",
+        ...authHeaders,
       },
     }
   );
@@ -208,6 +212,7 @@ const predictIssue = async (imageUrl, description) => {
       timeout: 120000,
       headers: {
         Accept: "text/event-stream",
+        ...authHeaders,
       },
     }
   );
